@@ -87,6 +87,14 @@
     {
       "file": "piazza-pia-mattina.webp",
       "description": "Piazza Pia alle 09:00"
+    },
+    {
+      "file": "nina-studio-movimento-fermo.webp",
+      "description": "Studio illustrato di Nina, fermo immagine statico del primo fotogramma"
+    },
+    {
+      "file": "nina-studio-movimento.webp",
+      "description": "Breve studio animato di Nina, clic per aprire; non è gameplay"
     }
   ]
 }

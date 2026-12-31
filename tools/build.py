@@ -15,7 +15,8 @@ metadata=[
     dict(slug='un-avventura-da-scoprire',path='02-un-avventura-da-scoprire.md',number='02',title='Un’avventura da scoprire, non da subire',date='31 dicembre 2026',category='Dietro le quinte',summary='Una prova alla cieca, un mistero risolto e il lavoro necessario per far nascere la curiosità senza imposizioni.'),
     dict(slug='una-metropolitana-che-sembra-roma',path='03-una-metropolitana-che-sembra-roma.md',number='03',title='Una metropolitana che sembra davvero Roma',date='31 dicembre 2026',category='Direzione artistica',summary='Tornelli, scale mobili e banchine: come costruire un percorso credibile, leggibile e riconoscibile sotto la città.'),
     dict(slug='roma-non-ha-sempre-la-stessa-luce',path='04-roma-non-ha-sempre-la-stessa-luce.md',number='04',title='Roma non ha sempre la stessa luce',date='31 dicembre 2026',category='Direzione artistica',summary='Il Gianicolo alle nove del mattino e al crepuscolo: la stessa città, due atmosfere dipinte e un tratto più nitido su desktop.'),
-    dict(slug='roma-si-riconosce-dai-dettagli',path='05-roma-si-riconosce-dai-dettagli.md',number='05',title='Roma si riconosce dai dettagli',date='31 dicembre 2026',category='Direzione artistica',summary='Ottaviano, Borgo e Piazza Pia: dettagli architettonici, luce e materiali danno identità alla Roma illustrata.')
+    dict(slug='roma-si-riconosce-dai-dettagli',path='05-roma-si-riconosce-dai-dettagli.md',number='05',title='Roma si riconosce dai dettagli',date='31 dicembre 2026',category='Direzione artistica',summary='Ottaviano, Borgo e Piazza Pia: dettagli architettonici, luce e materiali danno identità alla Roma illustrata.'),
+    dict(slug='nina-prende-vita',path='06-nina-prende-vita.md',number='06',title='Nina prende vita',date='31 dicembre 2026',category='Animazione',summary='Camminata, gesti quotidiani e piccoli dettagli: come l’animazione trasforma un disegno in un personaggio.')
 ]
 def e(s): return html.escape(s,quote=True)
 def header(p=''):
@@ -42,7 +43,8 @@ captions={
  'gianicolo-panorama-comparison.webp':'Lo stesso panorama in due momenti del giorno. I lampioni e le luci della città acquistano risalto soltanto verso sera.',
  'ottaviano-prima-dopo.webp':'La versione precedente e quella nuova, alla stessa ora del giorno.',
  'ottaviano-notte-chiusura.webp':'La segnaletica e la grata spiegano attraverso l’immagine che l’accesso non è più disponibile.',
- 'borgo-piazza-pia-mattina.webp':'Due luoghi diversi, un’unica direzione artistica: le nuove tavole del mattino.'
+ 'borgo-piazza-pia-mattina.webp':'Due luoghi diversi, un’unica direzione artistica: le nuove tavole del mattino.',
+ 'nina-studio-movimento-fermo.webp':'Studio illustrato di Nina da davanti, da dietro e durante un gesto quotidiano. Non è una registrazione di gioco.'
 }
 def visual(key,p=''):
     if key=='01-colosseo-tramonto.jpg':
@@ -74,13 +76,18 @@ def visual(key,p=''):
     elif key=='borgo-piazza-pia-mattina.webp': inner=comparison([
         ('borgo-mattina.webp','09:00 · Borgo','Borgo illuminato dal sole del mattino'),
         ('piazza-pia-mattina.webp','09:00 · Piazza Pia','Piazza Pia e Castel Sant’Angelo nella luce del mattino')],p)
+    elif key=='nina-studio-movimento-fermo.webp':
+        pic=image('nina-studio-movimento-fermo.webp','Nina in tre studi: camminata vista frontalmente, camminata di schiena e posa con una tessera in mano',p)
+        inner=pic+f'<a class="button motion-open" href="{p}media/nina-studio-movimento.webp">Guarda lo studio animato (senza audio) <span aria-hidden="true">→</span></a>' if pic and 'nina-studio-movimento.webp' in available else pic
     else: raise ValueError(f'Unsupported image {key}')
     return f'<figure class="comparison-figure">{inner}<figcaption>{e(captions[key])}</figcaption></figure>' if inner else ''
 def illustration():
     return '<div class="chapter-illustration" aria-hidden="true"><div>Appunti dal<br>taccuino<small>RollaRadio · Devlog</small></div></div>'
 def card(m):
     # Reuse the featured landscape only when it is available.
-    if m['number']=='05':
+    if m['number']=='06':
+        art=image('nina-studio-movimento-fermo.webp','Tre pose illustrate di Nina','', 'cover motion-cover') or illustration()
+    elif m['number']=='05':
         art=image('ottaviano-giorno.webp','Ingresso illustrato della metropolitana di Ottaviano','', 'cover') or illustration()
     elif m['number']=='04':
         art=image('gianicolo-panorama-mattina.webp','Il Gianicolo nella luce mattutina','', 'cover') or illustration()
@@ -93,7 +100,7 @@ def card(m):
     if not art: art=illustration()
     return f'''<article class="card">{art}<div class="copy"><div class="meta">Devlog {m['number']} · {e(m['date'])}</div><h3>{e(m['title'])}</h3><p>{e(m['summary'])}</p><a class="button" href="devlog/{m['slug']}/index.html">Leggi l’articolo <span aria-hidden="true">→</span></a></div></article>'''
 heroimage=image('colosseo-tramonto.webp','Roma illustrata al tramonto','', 'hero-art',False)
-gallery=''.join(visual(k) for k in captions)
+gallery=''.join(visual(k) for k in captions if k!='nina-studio-movimento-fermo.webp')
 if not gallery: gallery='<div class="empty-gallery">Le tavole illustrate saranno presentate insieme ai nuovi aggiornamenti visivi.</div>'
 homepage=f'''<main id="contenuto"><section class="hero {'fallback' if not heroimage else ''}">{heroimage}<div class="wrap"><div class="hero-copy"><div class="eyebrow">Diario di sviluppo · RollaRadio</div><h1>Nina e la<br><em>Porta Alchemica</em></h1><p>Un’avventura grafica tra i misteri di Roma, enigmi e scorci di una città che cambia con il tempo.</p><div class="bottomline"><a class="button light" href="#devlog">Esplora il diario <span aria-hidden="true">↓</span></a><span class="subtle">Punta e clicca · 2D illustrato</span></div></div></div></section><div class="statusline"><div class="wrap"><span><span class="dot"></span>In sviluppo · Nessuna release pubblica</span><span>Web · Android · Windows (obiettivi di piattaforma)</span></div></div><section id="devlog" class="section wrap"><div class="heading"><div><div class="eyebrow">Dietro il fondale</div><h2>Il diario di Nina</h2></div><p>Le scelte di direzione artistica, i dubbi e le piccole scoperte che accompagnano la nascita del gioco.</p></div><div class="cardgrid">{''.join(card(m) for m in reversed(metadata))}</div></section><section id="galleria" class="section gallery"><div class="wrap"><div class="heading"><div><div class="eyebrow">Tavole illustrate</div><h2>Roma, una luce alla volta.</h2></div><p>Quattro atmosfere della stessa città. Le immagini mostrano le tavole artistiche, non un confronto fra catture di gioco.</p></div><div class="gallerygrid">{gallery}</div></div></section><section id="roadmap" class="section wrap"><div class="heading"><div><div class="eyebrow">Il viaggio continua</div><h2>Roadmap</h2></div><p>Un percorso di sviluppo, non un calendario di pubblicazione.</p></div><div class="steps"><article><small>01 · In lavorazione</small><h3>Roma da esplorare</h3><p>Rendere i luoghi, il ritmo degli spostamenti e la luce sempre più coerenti.</p></article><article><small>02 · In verifica</small><h3>Enigmi e interazioni</h3><p>Ridurre gli attriti, curare gli indizi e dare spazio alle missioni facoltative.</p></article><article><small>03 · Prossima fase</small><h3>Preparare il lancio</h3><p>Rifinire l’esperienza e collaudare le versioni prima della distribuzione.</p></article></div></section></main>'''
 (OUT/'index.html').write_text(doc('Nina e la Porta Alchemica · Devlog','Il diario di sviluppo di Nina, un’avventura grafica a Roma.',homepage),encoding='utf-8')
