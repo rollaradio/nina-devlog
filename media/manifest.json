@@ -1,0 +1,10 @@
+{
+  "images":[
+    {"file":"colosseo-tramonto.webp","description":"Panorama del Colosseo al tramonto"},
+    {"file":"colosseo-giorno.webp","description":"Panorama diurno di riferimento"},
+    {"file":"arco-giorno.webp","description":"Arco di Costantino, giorno"},
+    {"file":"arco-tramonto.webp","description":"Arco di Costantino, tramonto"},
+    {"file":"arco-ora-blu.webp","description":"Arco di Costantino, ora blu"},
+    {"file":"arco-notte.webp","description":"Arco di Costantino, notte"}
+  ]
+}

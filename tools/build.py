@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Build a dependency-free static GitHub Pages site from the editorial Markdown."""
+from pathlib import Path
+import html, json, shutil, re
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'docs'; MEDIA=ROOT/'media'
+OUT.mkdir(exist_ok=True)
+manifest=json.loads((MEDIA/'manifest.json').read_text())
+files={x['file'] for x in manifest['images']}
+available={f for f in files if (MEDIA/f).is_file()}
+(OUT/'media').mkdir(exist_ok=True)
+for f in available: shutil.copyfile(MEDIA/f,OUT/'media'/f)
+metadata=[
+    dict(slug='roma-cambia-con-il-tempo',path='01-roma-cambia.md',number='01',title='Roma cambia con il tempo',date='30 dicembre 2026',category='Direzione artistica',summary='Quattro atmosfere, nuove tavole del Colosseo e la luce di Roma che segue il corso dell’indagine.'),
+    dict(slug='un-avventura-da-scoprire',path='02-un-avventura-da-scoprire.md',number='02',title='Un’avventura da scoprire, non da subire',date='31 dicembre 2026',category='Dietro le quinte',summary='Una prova alla cieca, un mistero risolto e il lavoro necessario per far nascere la curiosità senza imposizioni.')
+]
+def e(s): return html.escape(s,quote=True)
+def header(p=''):
+    return f'''<a href="#contenuto" class="skip">Vai al contenuto</a><header class="masthead"><div class="wrap"><a class="brand" href="{p}index.html"><span class="brand-symbol" aria-hidden="true"><span>✦</span></span><span>Nina<small>E la Porta Alchemica</small></span></a><nav class="nav" aria-label="Navigazione principale"><a href="{p}index.html">Home</a><a href="{p}index.html#devlog">Devlog</a><a href="{p}index.html#galleria">Galleria</a><a href="{p}index.html#roadmap">Roadmap</a></nav></div></header>'''
+def footer(p=''):
+    return f'''<footer class="footer"><div class="wrap"><span>© 2026 RollaRadio · Nina e la Porta Alchemica</span><span>Progetto indipendente in sviluppo · <a href="{p}index.html#devlog">Diario di sviluppo</a></span></div></footer>'''
+def doc(title,description,body,p=''):
+    return f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{e(description)}"><meta name="theme-color" content="#172c35"><title>{e(title)}</title><link rel="stylesheet" href="{p}style.css"></head><body>{header(p)}{body}{footer(p)}</body></html>'''
+def image(name,alt,p='',klass='',lazy=True):
+    return f'<img class="{e(klass)}" src="{p}media/{e(name)}" alt="{e(alt)}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"')+'>' if name in available else ''
+def comparison(items,p=''):
+    if not all(name in available for name,_,_ in items): return ''
+    return '<div class="comparison">'+''.join(f'<a href="{p}media/{e(name)}" class="plate">{image(name,alt,p)}<span>{e(label)}</span></a>' for name,label,alt in items)+'</div>'
+arco=[('arco-giorno.webp','Giorno','Arco di Costantino di giorno'),('arco-tramonto.webp','Tramonto','Arco di Costantino al tramonto'),('arco-ora-blu.webp','Ora blu','Arco di Costantino all’ora blu'),('arco-notte.webp','Notte','Arco di Costantino di notte')]
+panorama=[('colosseo-giorno.webp','Prima · base diurna','Panorama diurno del Colosseo, QA41'),('colosseo-tramonto.webp','Dopo · tramonto','Panorama al tramonto del Colosseo, QA42')]
+captions={
+ '01-colosseo-tramonto.jpg':'Una delle nuove tavole del panorama esplorabile, così come è presente negli asset del gioco.',
+ '02-arco-quattro-fasi.jpg':'Le quattro fasi dell’Arco: giorno e notte erano già presenti; tramonto e ora blu sono nuove tavole della QA42.',
+ '03-panorama-prima-dopo.jpg':'Prima: base diurna usata anche per il tramonto nella versione precedente. Dopo: una tavola illustrata apposita. Confronto degli asset, non catture del renderer precedente.'
+}
+def visual(key,p=''):
+    if key=='01-colosseo-tramonto.jpg':
+        pic=image('colosseo-tramonto.webp','Panorama illustrato del Colosseo al tramonto',p)
+        inner=f'<a href="{p}media/colosseo-tramonto.webp">{pic}</a>' if pic else ''
+    elif key=='02-arco-quattro-fasi.jpg': inner=comparison(arco,p)
+    elif key=='03-panorama-prima-dopo.jpg': inner=comparison(panorama,p)
+    else: raise ValueError(f'Unsupported image {key}')
+    return f'<figure class="comparison-figure">{inner}<figcaption>{e(captions[key])}</figcaption></figure>' if inner else ''
+def illustration():
+    return '<div class="chapter-illustration" aria-hidden="true"><div>Appunti dal<br>taccuino<small>RollaRadio · Devlog</small></div></div>'
+def card(m):
+    # Reuse the featured landscape only when it is available.
+    art=image('colosseo-tramonto.webp','Archi e cielo al tramonto','', 'cover') if m['number']=='01' else illustration()
+    if not art: art=illustration()
+    return f'''<article class="card">{art}<div class="copy"><div class="meta">Devlog {m['number']} · {e(m['date'])}</div><h3>{e(m['title'])}</h3><p>{e(m['summary'])}</p><a class="button" href="devlog/{m['slug']}/index.html">Leggi l’articolo <span aria-hidden="true">→</span></a></div></article>'''
+heroimage=image('colosseo-tramonto.webp','Roma illustrata al tramonto','', 'hero-art',False)
+gallery=''.join(visual(k) for k in captions)
+if not gallery: gallery='<div class="empty-gallery">Le tavole illustrate saranno presentate insieme ai nuovi aggiornamenti visivi.</div>'
+homepage=f'''<main id="contenuto"><section class="hero {'fallback' if not heroimage else ''}">{heroimage}<div class="wrap"><div class="hero-copy"><div class="eyebrow">Diario di sviluppo · RollaRadio</div><h1>Nina e la<br><em>Porta Alchemica</em></h1><p>Un’avventura grafica tra i misteri di Roma, enigmi e scorci di una città che cambia con il tempo.</p><div class="bottomline"><a class="button light" href="#devlog">Esplora il diario <span aria-hidden="true">↓</span></a><span class="subtle">Punta e clicca · 2D illustrato</span></div></div></div></section><div class="statusline"><div class="wrap"><span><span class="dot"></span>In sviluppo · Nessuna release pubblica</span><span>Web · Android · Windows (obiettivi di piattaforma)</span></div></div><section id="devlog" class="section wrap"><div class="heading"><div><div class="eyebrow">Dietro il fondale</div><h2>Il diario di Nina</h2></div><p>Le scelte di direzione artistica, i dubbi e le piccole scoperte che accompagnano la nascita del gioco.</p></div><div class="cardgrid">{''.join(card(m) for m in metadata)}</div></section><section id="galleria" class="section gallery"><div class="wrap"><div class="heading"><div><div class="eyebrow">Tavole illustrate</div><h2>Roma, una luce alla volta.</h2></div><p>Quattro atmosfere della stessa città. Le immagini mostrano le tavole artistiche, non un confronto fra catture di gioco.</p></div><div class="gallerygrid">{gallery}</div></div></section><section id="roadmap" class="section wrap"><div class="heading"><div><div class="eyebrow">Il viaggio continua</div><h2>Roadmap</h2></div><p>Un percorso di sviluppo, non un calendario di pubblicazione.</p></div><div class="steps"><article><small>01 · In lavorazione</small><h3>Roma da esplorare</h3><p>Rendere i luoghi, il ritmo degli spostamenti e la luce sempre più coerenti.</p></article><article><small>02 · In verifica</small><h3>Enigmi e interazioni</h3><p>Ridurre gli attriti, curare gli indizi e dare spazio alle missioni facoltative.</p></article><article><small>03 · Prossima fase</small><h3>Preparare il lancio</h3><p>Rifinire l’esperienza e collaudare le versioni prima della distribuzione.</p></article></div></section></main>'''
+(OUT/'index.html').write_text(doc('Nina e la Porta Alchemica · Devlog','Il diario di sviluppo di Nina, un’avventura grafica a Roma.',homepage),encoding='utf-8')
+def inline(s):
+    # Only basic emphasis and no HTML interpolation.
+    return re.sub(r'\*([^*]+)\*',r'<em>\1</em>',e(s))
+def render(md,p):
+    lines=md.splitlines(); out=[]; i=0; first_para=True
+    while i<len(lines):
+        s=lines[i].strip(); i+=1
+        if not s or s.startswith('# '): continue
+        if s.startswith('*') and '· Devlog' in s: continue
+        if s.startswith('## '): out.append('<h2>'+e(s[3:])+'</h2>'); continue
+        match=re.fullmatch(r'!\[(.*?)\]\(media/(.*?)\)',s)
+        if match:
+            out.append(visual(match[2],p))
+            if i<len(lines) and lines[i].strip().startswith('*') and lines[i].strip().endswith('*'): i+=1
+            continue
+        out.append(f'<p class="{"lead" if first_para else ""}">{inline(s)}</p>')
+        first_para=False
+    return ''.join(out)
+for idx,m in enumerate(metadata):
+    p='../../'; outpath=OUT/'devlog'/m['slug'];outpath.mkdir(parents=True,exist_ok=True)
+    other=metadata[1-idx]; body=f'''<main id="contenuto"><article class="article"><header><a class="back" href="{p}index.html#devlog">← Al diario</a><h1>{e(m['title'])}</h1><div class="meta">{e(m['date'])} · Devlog {m['number']} · {e(m['category'])}</div></header>{render((ROOT/'content'/m['path']).read_text(),p)}<div class="next"><a class="button" href="../{other['slug']}/index.html">Leggi anche · Devlog {other['number']} →</a></div></article></main>'''
+    (outpath/'index.html').write_text(doc(m['title']+' · Nina Devlog',m['summary'],body,p),encoding='utf-8')
+(OUT/'.nojekyll').touch()
+print(f'Build completata: {len(available)}/{len(files)} tavole disponibili; 3 pagine statiche.')
