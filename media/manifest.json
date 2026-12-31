@@ -47,6 +47,22 @@
     {
       "file": "metro-banchina-dopo.webp",
       "description": "Banchina, nuova tavola"
+    },
+    {
+      "file": "gianicolo-terrazza-mattina.webp",
+      "description": "Terrazza del Gianicolo, ore 09:00"
+    },
+    {
+      "file": "gianicolo-terrazza-crepuscolo.webp",
+      "description": "Terrazza del Gianicolo, crepuscolo"
+    },
+    {
+      "file": "gianicolo-panorama-mattina.webp",
+      "description": "Panorama del Gianicolo, ore 09:00"
+    },
+    {
+      "file": "gianicolo-panorama-crepuscolo.webp",
+      "description": "Panorama del Gianicolo, crepuscolo"
     }
   ]
 }

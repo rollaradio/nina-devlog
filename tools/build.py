@@ -13,7 +13,8 @@ for f in available: shutil.copyfile(MEDIA/f,OUT/'media'/f)
 metadata=[
     dict(slug='roma-cambia-con-il-tempo',path='01-roma-cambia.md',number='01',title='Roma cambia con il tempo',date='30 dicembre 2026',category='Direzione artistica',summary='Quattro atmosfere, nuove tavole del Colosseo e la luce di Roma che segue il corso dell’indagine.'),
     dict(slug='un-avventura-da-scoprire',path='02-un-avventura-da-scoprire.md',number='02',title='Un’avventura da scoprire, non da subire',date='31 dicembre 2026',category='Dietro le quinte',summary='Una prova alla cieca, un mistero risolto e il lavoro necessario per far nascere la curiosità senza imposizioni.'),
-    dict(slug='una-metropolitana-che-sembra-roma',path='03-una-metropolitana-che-sembra-roma.md',number='03',title='Una metropolitana che sembra davvero Roma',date='31 dicembre 2026',category='Direzione artistica',summary='Tornelli, scale mobili e banchine: come costruire un percorso credibile, leggibile e riconoscibile sotto la città.')
+    dict(slug='una-metropolitana-che-sembra-roma',path='03-una-metropolitana-che-sembra-roma.md',number='03',title='Una metropolitana che sembra davvero Roma',date='31 dicembre 2026',category='Direzione artistica',summary='Tornelli, scale mobili e banchine: come costruire un percorso credibile, leggibile e riconoscibile sotto la città.'),
+    dict(slug='roma-non-ha-sempre-la-stessa-luce',path='04-roma-non-ha-sempre-la-stessa-luce.md',number='04',title='Roma non ha sempre la stessa luce',date='31 dicembre 2026',category='Direzione artistica',summary='Il Gianicolo alle nove del mattino e al crepuscolo: la stessa città, due atmosfere dipinte e un tratto più nitido su desktop.')
 ]
 def e(s): return html.escape(s,quote=True)
 def header(p=''):
@@ -35,7 +36,9 @@ captions={
  '03-panorama-prima-dopo.jpg':'Prima: base diurna usata anche per il tramonto nella versione precedente. Dopo: una tavola illustrata apposita. Confronto degli asset, non catture del renderer precedente.',
  'metro-tornelli-comparison.webp':'Prima e dopo: il disegno dei tornelli viene ripensato, conservando il gesto della convalida come parte del percorso.',
  'metro-scale-comparison.webp':'Confronto delle immagini dedicate alle scale mobili. Non sono catture di gameplay.',
- 'metro-banchina-comparison.webp':'Confronto artistico della banchina, con l’uscita verso un percorso interno.'
+ 'metro-banchina-comparison.webp':'Confronto artistico della banchina, con l’uscita verso un percorso interno.',
+ 'gianicolo-terrazza-comparison.webp':'La stessa terrazza alle 09:00 e al crepuscolo: due tavole illustrate, non catture di gioco.',
+ 'gianicolo-panorama-comparison.webp':'Lo stesso panorama in due momenti del giorno. I lampioni e le luci della città acquistano risalto soltanto verso sera.'
 }
 def visual(key,p=''):
     if key=='01-colosseo-tramonto.jpg':
@@ -52,13 +55,21 @@ def visual(key,p=''):
     elif key=='metro-banchina-comparison.webp': inner=comparison([
         ('metro-banchina-prima.webp','Prima','Banchina, tavola precedente'),
         ('metro-banchina-dopo.webp','Nuova tavola','Banchina, nuova tavola')],p)
+    elif key=='gianicolo-terrazza-comparison.webp': inner=comparison([
+        ('gianicolo-terrazza-mattina.webp','09:00 · Mattina','Terrazza del Gianicolo alla luce del mattino'),
+        ('gianicolo-terrazza-crepuscolo.webp','Crepuscolo','Terrazza del Gianicolo con luce serale')],p)
+    elif key=='gianicolo-panorama-comparison.webp': inner=comparison([
+        ('gianicolo-panorama-mattina.webp','09:00 · Mattina','Panorama del Gianicolo con cielo azzurro e ombre mattutine'),
+        ('gianicolo-panorama-crepuscolo.webp','Crepuscolo','Panorama del Gianicolo con cielo violetto e lampioni accesi')],p)
     else: raise ValueError(f'Unsupported image {key}')
     return f'<figure class="comparison-figure">{inner}<figcaption>{e(captions[key])}</figcaption></figure>' if inner else ''
 def illustration():
     return '<div class="chapter-illustration" aria-hidden="true"><div>Appunti dal<br>taccuino<small>RollaRadio · Devlog</small></div></div>'
 def card(m):
     # Reuse the featured landscape only when it is available.
-    if m['number']=='03':
+    if m['number']=='04':
+        art=image('gianicolo-panorama-mattina.webp','Il Gianicolo nella luce mattutina','', 'cover') or illustration()
+    elif m['number']=='03':
         art=image('metro-banchina-dopo.webp','Nuova tavola illustrata della banchina','', 'cover') or illustration()
     elif m['number']=='01':
         art=image('colosseo-tramonto.webp','Archi e cielo al tramonto','', 'cover')
