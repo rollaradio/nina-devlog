@@ -11,3 +11,6 @@
 .detail-comparison .plate img{aspect-ratio:auto;object-fit:contain}
 .detail-comparison .plate span{position:static;display:block}
 @media(max-width:580px){.detail-comparison{grid-template-columns:1fr}}
+
+/* Devlog 08: dialogue text stays legible at the native article width, with larger images available on tap. */
+.dialogue-comparison{grid-template-columns:1fr}

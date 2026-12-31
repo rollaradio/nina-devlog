@@ -107,6 +107,18 @@
     {
       "file": "piranesi-dettaglio-acquaforte.webp",
       "description": "Ritaglio architettonico di un nuovo fondale, tratteggio ispirato alle acqueforti"
+    },
+    {
+      "file": "navona-hud-essenziale.webp",
+      "description": "Cattura di lavoro della nuova interfaccia a Piazza Navona"
+    },
+    {
+      "file": "navona-dialogo-giorno.webp",
+      "description": "Cattura di lavoro del dialogo sopra il personaggio a Piazza Navona di giorno"
+    },
+    {
+      "file": "navona-dialogo-notte.webp",
+      "description": "Cattura di lavoro del dialogo sopra il personaggio a Piazza Navona di notte"
     }
   ]
 }
