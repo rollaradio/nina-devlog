@@ -95,6 +95,18 @@
     {
       "file": "nina-studio-movimento.webp",
       "description": "Breve studio animato di Nina, clic per aprire; non è gameplay"
+    },
+    {
+      "file": "metro-spagna-studio-prima.webp",
+      "description": "Dettaglio illustrato della banchina precedente, con panchina e parete laterale"
+    },
+    {
+      "file": "metro-spagna-studio-dopo.webp",
+      "description": "Dettaglio illustrato della banchina rivista, con pilastro più spesso e parete liberata"
+    },
+    {
+      "file": "piranesi-dettaglio-acquaforte.webp",
+      "description": "Ritaglio architettonico di un nuovo fondale, tratteggio ispirato alle acqueforti"
     }
   ]
 }
