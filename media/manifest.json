@@ -1,10 +1,52 @@
 {
-  "images":[
-    {"file":"colosseo-tramonto.webp","description":"Panorama del Colosseo al tramonto"},
-    {"file":"colosseo-giorno.webp","description":"Panorama diurno di riferimento"},
-    {"file":"arco-giorno.webp","description":"Arco di Costantino, giorno"},
-    {"file":"arco-tramonto.webp","description":"Arco di Costantino, tramonto"},
-    {"file":"arco-ora-blu.webp","description":"Arco di Costantino, ora blu"},
-    {"file":"arco-notte.webp","description":"Arco di Costantino, notte"}
+  "images": [
+    {
+      "file": "colosseo-tramonto.webp",
+      "description": "Panorama del Colosseo al tramonto"
+    },
+    {
+      "file": "colosseo-giorno.webp",
+      "description": "Panorama diurno di riferimento"
+    },
+    {
+      "file": "arco-giorno.webp",
+      "description": "Arco di Costantino, giorno"
+    },
+    {
+      "file": "arco-tramonto.webp",
+      "description": "Arco di Costantino, tramonto"
+    },
+    {
+      "file": "arco-ora-blu.webp",
+      "description": "Arco di Costantino, ora blu"
+    },
+    {
+      "file": "arco-notte.webp",
+      "description": "Arco di Costantino, notte"
+    },
+    {
+      "file": "metro-tornelli-prima.webp",
+      "description": "Ingresso e tornelli, tavola precedente"
+    },
+    {
+      "file": "metro-tornelli-dopo.webp",
+      "description": "Ingresso e tornelli, nuova tavola"
+    },
+    {
+      "file": "metro-scale-prima.webp",
+      "description": "Scale mobili, tavola precedente"
+    },
+    {
+      "file": "metro-scale-dopo.webp",
+      "description": "Scale mobili, nuova tavola"
+    },
+    {
+      "file": "metro-banchina-prima.webp",
+      "description": "Banchina, tavola precedente"
+    },
+    {
+      "file": "metro-banchina-dopo.webp",
+      "description": "Banchina, nuova tavola"
+    }
   ]
 }
