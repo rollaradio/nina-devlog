@@ -63,6 +63,30 @@
     {
       "file": "gianicolo-panorama-crepuscolo.webp",
       "description": "Panorama del Gianicolo, crepuscolo"
+    },
+    {
+      "file": "ottaviano-prima.webp",
+      "description": "Ottaviano, tavola precedente"
+    },
+    {
+      "file": "ottaviano-giorno.webp",
+      "description": "Ottaviano, nuova tavola diurna"
+    },
+    {
+      "file": "ottaviano-notte.webp",
+      "description": "Ottaviano di notte, ingresso aperto"
+    },
+    {
+      "file": "ottaviano-chiuso.webp",
+      "description": "Ottaviano di notte, ingresso chiuso"
+    },
+    {
+      "file": "borgo-mattina.webp",
+      "description": "Borgo alle 09:00"
+    },
+    {
+      "file": "piazza-pia-mattina.webp",
+      "description": "Piazza Pia alle 09:00"
     }
   ]
 }
