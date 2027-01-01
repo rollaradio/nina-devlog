@@ -119,6 +119,22 @@
     {
       "file": "navona-dialogo-notte.webp",
       "description": "Cattura di lavoro del dialogo sopra il personaggio a Piazza Navona di notte"
+    },
+    {
+      "file": "androne-cammino.webp",
+      "description": "Cattura di lavoro: Nina cammina nell’androne"
+    },
+    {
+      "file": "androne-soglia.webp",
+      "description": "Cattura di lavoro: Nina raggiunge la soglia"
+    },
+    {
+      "file": "metro-scala-prospettiva.webp",
+      "description": "Nuova tavola della scala mobile, con prospettiva verso l’approdo"
+    },
+    {
+      "file": "metro-cambio-linee.webp",
+      "description": "Nuova tavola del cambio di linea A/B"
     }
   ]
 }

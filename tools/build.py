@@ -18,7 +18,8 @@ metadata=[
     dict(slug='roma-si-riconosce-dai-dettagli',path='05-roma-si-riconosce-dai-dettagli.md',number='05',title='Roma si riconosce dai dettagli',date='31 dicembre 2026',category='Direzione artistica',summary='Ottaviano, Borgo e Piazza Pia: dettagli architettonici, luce e materiali danno identità alla Roma illustrata.'),
     dict(slug='nina-prende-vita',path='06-nina-prende-vita.md',number='06',title='Nina prende vita',date='31 dicembre 2026',category='Animazione',summary='Camminata, gesti quotidiani e piccoli dettagli: come l’animazione trasforma un disegno in un personaggio.'),
     dict(slug='sotto-roma-tra-pietra-e-inchiostro',path='07-sotto-roma.md',number='07',title='Sotto Roma, tra pietra e inchiostro',date='31 dicembre 2026',category='Direzione artistica',summary='Banchine più credibili e il segno delle acqueforti: spazio, movimento e chiaroscuro sotto la città.'),
-    dict(slug='meno-interfaccia-piu-roma',path='08-meno-interfaccia.md',number='08',title='Meno interfaccia, più Roma',date='1 gennaio 2027',category='Interfaccia e regia',summary='Una nuova interfaccia in prova, dialoghi nella scena e più spazio per la Roma illustrata.')
+    dict(slug='meno-interfaccia-piu-roma',path='08-meno-interfaccia.md',number='08',title='Meno interfaccia, più Roma',date='1 gennaio 2027',category='Interfaccia e regia',summary='Una nuova interfaccia in prova, dialoghi nella scena e più spazio per la Roma illustrata.'),
+    dict(slug='roma-si-attraversa-un-passo-alla-volta',path='09-roma-si-attraversa.md',number='09',title='Roma si attraversa, un passo alla volta',date='1 gennaio 2027',category='Regia e ambienti',summary='Brevi transizioni illustrate, prospettive Metro più chiare e un movimento coerente tra gli ambienti.')
 ]
 def e(s): return html.escape(s,quote=True)
 def header(p=''):
@@ -50,7 +51,9 @@ captions={
  'metro-spagna-studio-comparison.webp':'Prima e dopo: una tavola precedente e il fondale rivisto, non una registrazione di gioco.',
  'piranesi-dettaglio-acquaforte.webp':'Un dettaglio del fondale illustrato: struttura, chiaroscuro e segno inciso.',
  'navona-hud-essenziale.webp':'Cattura dal gioco in lavorazione: comandi e uscite a portata di mano, senza invadere il fondale. Seleziona l’immagine per ingrandirla.',
- 'navona-dialogo-comparison.webp':'Due catture della stessa conversazione nella versione di lavoro, di giorno e di notte. Seleziona un’immagine per ingrandirla.'
+ 'navona-dialogo-comparison.webp':'Due catture della stessa conversazione nella versione di lavoro, di giorno e di notte. Seleziona un’immagine per ingrandirla.',
+ 'androne-cammino-comparison.webp':'Due fotogrammi della stessa breve sequenza, catturati dal gioco in lavorazione. Seleziona un’immagine per ingrandirla.',
+ 'metro-regia-comparison.webp':'Due fondali illustrati della metropolitana, non catture di gameplay. Seleziona un’immagine per ingrandirla.'
 }
 def visual(key,p=''):
     if key=='01-colosseo-tramonto.jpg':
@@ -89,6 +92,14 @@ def visual(key,p=''):
     elif key=='piranesi-dettaglio-acquaforte.webp':
         pic=image('piranesi-dettaglio-acquaforte.webp','Dettaglio di archi sovrapposti, pietra incisa e tratteggio nero su fondo avorio',p)
         inner=f'<a href="{p}media/piranesi-dettaglio-acquaforte.webp">{pic}</a>' if pic else ''
+    elif key=='androne-cammino-comparison.webp':
+        inner=comparison([
+        ('androne-cammino.webp','Cammino','Nina attraversa un androne dai muri color ocra e pavimento in cotto'),
+        ('androne-soglia.webp','Alla soglia','Nina raggiunge una porta aperta, in continuità con la camminata')],p,'detail-comparison')
+    elif key=='metro-regia-comparison.webp':
+        inner=comparison([
+        ('metro-scala-prospettiva.webp','Scala mobile','Tavola illustrata: corrimano e gradini convergono verso il corridoio al fondo'),
+        ('metro-cambio-linee.webp','Cambio di linea','Tavola illustrata: due corridoi con indicazioni A rossa e B blu')],p,'detail-comparison')
     elif key=='navona-hud-essenziale.webp':
         pic=image('navona-hud-essenziale.webp','Nina a Piazza Navona: comandi per borsa, telefono, osservazione, pausa e uscite; la piazza occupa quasi tutto lo schermo',p)
         inner=f'<a href="{p}media/navona-hud-essenziale.webp">{pic}</a>' if pic else ''
@@ -105,7 +116,9 @@ def illustration():
     return '<div class="chapter-illustration" aria-hidden="true"><div>Appunti dal<br>taccuino<small>RollaRadio · Devlog</small></div></div>'
 def card(m):
     # Reuse the featured landscape only when it is available.
-    if m['number']=='08':
+    if m['number']=='09':
+        art=image('androne-cammino.webp','Nina cammina in un androne, cattura dal gioco in lavorazione','', 'cover') or illustration()
+    elif m['number']=='08':
         art=image('navona-hud-essenziale.webp','Cattura dal gioco in lavorazione della nuova interfaccia a Piazza Navona','', 'cover') or illustration()
     elif m['number']=='07':
         art=image('piranesi-dettaglio-acquaforte.webp','Dettaglio illustrato di archi e tratteggio inciso','', 'cover') or illustration()
@@ -124,7 +137,7 @@ def card(m):
     if not art: art=illustration()
     return f'''<article class="card">{art}<div class="copy"><div class="meta">Devlog {m['number']} · {e(m['date'])}</div><h3>{e(m['title'])}</h3><p>{e(m['summary'])}</p><a class="button" href="devlog/{m['slug']}/index.html">Leggi l’articolo <span aria-hidden="true">→</span></a></div></article>'''
 heroimage=image('colosseo-tramonto.webp','Roma illustrata al tramonto','', 'hero-art',False)
-gallery=''.join(visual(k) for k in captions if k not in ('nina-studio-movimento-fermo.webp','navona-hud-essenziale.webp','navona-dialogo-comparison.webp'))
+gallery=''.join(visual(k) for k in captions if k not in ('nina-studio-movimento-fermo.webp','navona-hud-essenziale.webp','navona-dialogo-comparison.webp','androne-cammino-comparison.webp'))
 if not gallery: gallery='<div class="empty-gallery">Le tavole illustrate saranno presentate insieme ai nuovi aggiornamenti visivi.</div>'
 homepage=f'''<main id="contenuto"><section class="hero {'fallback' if not heroimage else ''}">{heroimage}<div class="wrap"><div class="hero-copy"><div class="eyebrow">Diario di sviluppo · RollaRadio</div><h1>Nina e la<br><em>Porta Alchemica</em></h1><p>Un’avventura grafica tra i misteri di Roma, enigmi e scorci di una città che cambia con il tempo.</p><div class="bottomline"><a class="button light" href="#devlog">Esplora il diario <span aria-hidden="true">↓</span></a><span class="subtle">Punta e clicca · 2D illustrato</span></div></div></div></section><div class="statusline"><div class="wrap"><span><span class="dot"></span>In sviluppo · Nessuna release pubblica</span><span>Web · Android · Windows (obiettivi di piattaforma)</span></div></div><section id="devlog" class="section wrap"><div class="heading"><div><div class="eyebrow">Dietro il fondale</div><h2>Il diario di Nina</h2></div><p>Le scelte di direzione artistica, i dubbi e le piccole scoperte che accompagnano la nascita del gioco.</p></div><div class="cardgrid">{''.join(card(m) for m in reversed(metadata))}</div></section><section id="galleria" class="section gallery"><div class="wrap"><div class="heading"><div><div class="eyebrow">Tavole illustrate</div><h2>Roma, una luce alla volta.</h2></div><p>Atmosfere, dettagli e studi della città. Le immagini mostrano le tavole artistiche, non catture di gioco.</p></div><div class="gallerygrid">{gallery}</div></div></section><section id="roadmap" class="section wrap"><div class="heading"><div><div class="eyebrow">Il viaggio continua</div><h2>Roadmap</h2></div><p>Un percorso di sviluppo, non un calendario di pubblicazione.</p></div><div class="steps"><article><small>01 · In lavorazione</small><h3>Roma da esplorare</h3><p>Rendere i luoghi, il ritmo degli spostamenti e la luce sempre più coerenti.</p></article><article><small>02 · In verifica</small><h3>Enigmi e interazioni</h3><p>Ridurre gli attriti, curare gli indizi e dare spazio alle missioni facoltative.</p></article><article><small>03 · Prossima fase</small><h3>Preparare il lancio</h3><p>Rifinire l’esperienza e collaudare le versioni prima della distribuzione.</p></article></div></section></main>'''
 (OUT/'index.html').write_text(doc('Nina e la Porta Alchemica · Devlog','Il diario di sviluppo di Nina, un’avventura grafica a Roma.',homepage),encoding='utf-8')
