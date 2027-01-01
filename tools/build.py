@@ -19,7 +19,8 @@ metadata=[
     dict(slug='nina-prende-vita',path='06-nina-prende-vita.md',number='06',title='Nina prende vita',date='31 dicembre 2026',category='Animazione',summary='Camminata, gesti quotidiani e piccoli dettagli: come l’animazione trasforma un disegno in un personaggio.'),
     dict(slug='sotto-roma-tra-pietra-e-inchiostro',path='07-sotto-roma.md',number='07',title='Sotto Roma, tra pietra e inchiostro',date='31 dicembre 2026',category='Direzione artistica',summary='Banchine più credibili e il segno delle acqueforti: spazio, movimento e chiaroscuro sotto la città.'),
     dict(slug='meno-interfaccia-piu-roma',path='08-meno-interfaccia.md',number='08',title='Meno interfaccia, più Roma',date='1 gennaio 2027',category='Interfaccia e regia',summary='Una nuova interfaccia in prova, dialoghi nella scena e più spazio per la Roma illustrata.'),
-    dict(slug='roma-si-attraversa-un-passo-alla-volta',path='09-roma-si-attraversa.md',number='09',title='Roma si attraversa, un passo alla volta',date='1 gennaio 2027',category='Regia e ambienti',summary='Brevi transizioni illustrate, prospettive Metro più chiare e un movimento coerente tra gli ambienti.')
+    dict(slug='roma-si-attraversa-un-passo-alla-volta',path='09-roma-si-attraversa.md',number='09',title='Roma si attraversa, un passo alla volta',date='1 gennaio 2027',category='Regia e ambienti',summary='Brevi transizioni illustrate, prospettive Metro più chiare e un movimento coerente tra gli ambienti.'),
+    dict(slug='il-segno-riprende-vita',path='10-il-segno-riprende-vita.md',number='10',title='Il segno riprende vita',date='1 gennaio 2027',category='Direzione artistica e interazione',summary='Il tratteggio delle acqueforti ritrova definizione su desktop, mentre continua il lavoro sui gesti di Nina.')
 ]
 def e(s): return html.escape(s,quote=True)
 def header(p=''):
@@ -53,7 +54,8 @@ captions={
  'navona-hud-essenziale.webp':'Cattura dal gioco in lavorazione: comandi e uscite a portata di mano, senza invadere il fondale. Seleziona l’immagine per ingrandirla.',
  'navona-dialogo-comparison.webp':'Due catture della stessa conversazione nella versione di lavoro, di giorno e di notte. Seleziona un’immagine per ingrandirla.',
  'androne-cammino-comparison.webp':'Due fotogrammi della stessa breve sequenza, catturati dal gioco in lavorazione. Seleziona un’immagine per ingrandirla.',
- 'metro-regia-comparison.webp':'Due fondali illustrati della metropolitana, non catture di gameplay. Seleziona un’immagine per ingrandirla.'
+ 'metro-regia-comparison.webp':'Due fondali illustrati della metropolitana, non catture di gameplay. Seleziona un’immagine per ingrandirla.',
+ 'acquaforte-tratto-comparison.webp':'Lo stesso ritaglio illustrato alla scala di visione desktop: prima dalla tavola precedente, dopo dal master nativo. Seleziona un’immagine per ingrandirla.'
 }
 def visual(key,p=''):
     if key=='01-colosseo-tramonto.jpg':
@@ -89,6 +91,10 @@ def visual(key,p=''):
         inner=comparison([
         ('metro-spagna-studio-prima.webp','Prima','Dettaglio della tavola precedente: panchina oltre i binari e parete sottile'),
         ('metro-spagna-studio-dopo.webp','Nuova tavola','Dettaglio del fondale rivisto: parete liberata e pilastro con due facce')],p,'detail-comparison')
+    elif key=='acquaforte-tratto-comparison.webp':
+        inner=comparison([
+        ('acquaforte-tratto-prima.webp','Prima · tavola precedente','Dettaglio illustrato di archi, parapetto e lanterna: linee del tratteggio meno definite'),
+        ('acquaforte-tratto-dopo.webp','Dopo · master nativo','Lo stesso dettaglio: tratteggio, contorni della pietra e lanterna più nitidi')],p,'detail-comparison dialogue-comparison')
     elif key=='piranesi-dettaglio-acquaforte.webp':
         pic=image('piranesi-dettaglio-acquaforte.webp','Dettaglio di archi sovrapposti, pietra incisa e tratteggio nero su fondo avorio',p)
         inner=f'<a href="{p}media/piranesi-dettaglio-acquaforte.webp">{pic}</a>' if pic else ''
@@ -116,7 +122,9 @@ def illustration():
     return '<div class="chapter-illustration" aria-hidden="true"><div>Appunti dal<br>taccuino<small>RollaRadio · Devlog</small></div></div>'
 def card(m):
     # Reuse the featured landscape only when it is available.
-    if m['number']=='09':
+    if m['number']=='10':
+        art=image('acquaforte-tratto-dopo.webp','Particolare di un’acquaforte illustrata dal master nativo','', 'cover') or illustration()
+    elif m['number']=='09':
         art=image('androne-cammino.webp','Nina cammina in un androne, cattura dal gioco in lavorazione','', 'cover') or illustration()
     elif m['number']=='08':
         art=image('navona-hud-essenziale.webp','Cattura dal gioco in lavorazione della nuova interfaccia a Piazza Navona','', 'cover') or illustration()

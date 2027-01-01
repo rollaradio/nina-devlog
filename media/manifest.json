@@ -135,6 +135,14 @@
     {
       "file": "metro-cambio-linee.webp",
       "description": "Nuova tavola del cambio di linea A/B"
+    },
+    {
+      "file": "acquaforte-tratto-prima.webp",
+      "description": "Dettaglio artistico: il tratto della tavola di definizione precedente su desktop"
+    },
+    {
+      "file": "acquaforte-tratto-dopo.webp",
+      "description": "Lo stesso dettaglio illustrato dal master nativo a doppia risoluzione su desktop"
     }
   ]
 }
