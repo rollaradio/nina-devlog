@@ -159,6 +159,18 @@
     {
       "file": "v6-nina-gesto-animato.webp",
       "description": "Anteprima muta e trasparente del gesto, riproducibile su richiesta"
+    },
+    {
+      "file": "v6-nina-camminate-in-scena.webp",
+      "description": "Due ritagli di gameplay in lavorazione, senza testo narrativo: camminate destra e sinistra"
+    },
+    {
+      "file": "v6-nina-camminata-right.webp",
+      "description": "Anteprima muta della camminata verso destra, mostrata su richiesta"
+    },
+    {
+      "file": "v6-nina-camminata-left.webp",
+      "description": "Anteprima muta della camminata verso sinistra, mostrata su richiesta"
     }
   ]
 }

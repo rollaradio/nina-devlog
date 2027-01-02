@@ -22,7 +22,8 @@ metadata=[
     dict(slug='roma-si-attraversa-un-passo-alla-volta',path='09-roma-si-attraversa.md',number='09',title='Roma si attraversa, un passo alla volta',date='1 gennaio 2027',category='Regia e ambienti',summary='Brevi transizioni illustrate, prospettive Metro più chiare e un movimento coerente tra gli ambienti.'),
     dict(slug='il-segno-riprende-vita',path='10-il-segno-riprende-vita.md',number='10',title='Il segno riprende vita',date='1 gennaio 2027',category='Direzione artistica e interazione',summary='Il tratteggio delle acqueforti ritrova definizione su desktop, mentre continua il lavoro sui gesti di Nina.'),
     dict(slug='gli-strumenti-di-nina-senza-rumore',path='11-gli-strumenti-di-nina.md',number='11',title='Gli strumenti di Nina, senza rumore',date='2 gennaio 2027',category='Interfaccia e accessibilità',summary='Dialoghi nella scena, cartina ingrandibile e nuovi salvataggi: la città resta al centro dell’esperienza.'),
-    dict(slug='un-gesto-non-una-posa',path='12-un-gesto-non-una-posa.md',number='12',title='Un gesto, non una posa',date='2 gennaio 2027',category='Animazione',summary='Dal riferimento di Nina al gesto degli occhiali nella scena: un piccolo movimento fluido, da interrompere quando si vuole.')
+    dict(slug='un-gesto-non-una-posa',path='12-un-gesto-non-una-posa.md',number='12',title='Un gesto, non una posa',date='2 gennaio 2027',category='Animazione',summary='Dal riferimento di Nina al gesto degli occhiali nella scena: un piccolo movimento fluido, da interrompere quando si vuole.'),
+    dict(slug='due-direzioni-un-passo-credibile',path='13-due-direzioni.md',number='13',title='Due direzioni, un passo credibile',date='2 gennaio 2027',category='Animazione',summary='Due sequenze indipendenti, piedi sul terreno e il movimento che segue la distanza percorsa.')
 ]
 def e(s): return html.escape(s,quote=True)
 def header(p=''):
@@ -60,7 +61,8 @@ captions={
  'acquaforte-tratto-comparison.webp':'Lo stesso ritaglio illustrato alla scala di visione desktop: prima dalla tavola precedente, dopo dal master nativo. Seleziona un’immagine per ingrandirla.',
  'v6-dock-salvataggi.webp':'Ritaglio del menu con i tre slot manuali, cattura di lavoro senza elementi narrativi',
  'v6-cartina-ingrandita.webp':'Cartina A/B ingrandita in una prova di interfaccia su viewport mobile emulato',
- 'v6-nina-gesto-in-scena.webp':'Tre ritagli della stessa sequenza nel gioco in lavorazione: inizio, gesto degli occhiali e ritorno alla posa. La prova animata non contiene audio.'
+ 'v6-nina-gesto-in-scena.webp':'Tre ritagli della stessa sequenza nel gioco in lavorazione: inizio, gesto degli occhiali e ritorno alla posa. La prova animata non contiene audio.',
+ 'v6-nina-camminate-in-scena.webp':'Due ritagli reali di gameplay in lavorazione, senza testo narrativo. Le prove animate non contengono audio.'
 }
 def visual(key,p=''):
     if key=='01-colosseo-tramonto.jpg':
@@ -124,6 +126,9 @@ def visual(key,p=''):
     elif key=='v6-nina-gesto-in-scena.webp':
         pic=image(key,captions[key],p)
         inner=pic+f'<a class="button motion-open" href="{p}media/v6-nina-gesto-animato.webp">Guarda il gesto animato (senza audio)</a>' if pic and 'v6-nina-gesto-animato.webp' in available else pic
+    elif key=='v6-nina-camminate-in-scena.webp':
+        pic=image(key,captions[key],p)
+        inner=pic+''.join(f'<a class="button motion-open" href="{p}media/v6-nina-camminata-{side}.webp">Camminata verso {label} (senza audio)</a>' for side,label in [('right','destra'),('left','sinistra')] if f'v6-nina-camminata-{side}.webp' in available) if pic else ''
     elif key in ('v6-dock-salvataggi.webp','v6-cartina-ingrandita.webp'):
         pic=image(key,captions[key],p)
         inner=f'<a href="{p}media/{e(key)}">{pic}</a>' if pic else ''
@@ -133,7 +138,9 @@ def illustration():
     return '<div class="chapter-illustration" aria-hidden="true"><div>Appunti dal<br>taccuino<small>RollaRadio · Devlog</small></div></div>'
 def card(m):
     # Reuse the featured landscape only when it is available.
-    if m['number']=='12':
+    if m['number']=='13':
+        art=image('v6-nina-camminate-in-scena.webp','Nina cammina in due direzioni in due scene illustrate','', 'cover') or illustration()
+    elif m['number']=='12':
         art=image('v6-nina-gesto-in-scena.webp','Tre fotogrammi del gesto di Nina nella scena','', 'cover') or illustration()
     elif m['number']=='11':
         art=image('v6-cartina-ingrandita.webp','Cattura della cartina della metro ingrandita','', 'cover') or illustration()
@@ -162,7 +169,7 @@ def card(m):
 heroimage=image('colosseo-tramonto.webp','Roma illustrata al tramonto','', 'hero-art',False)
 gallery=''.join(visual(k) for k in captions if k not in ('nina-studio-movimento-fermo.webp','navona-hud-essenziale.webp','navona-dialogo-comparison.webp','androne-cammino-comparison.webp'))
 if not gallery: gallery='<div class="empty-gallery">Le tavole illustrate saranno presentate insieme ai nuovi aggiornamenti visivi.</div>'
-homepage=f'''<main id="contenuto"><section class="hero {'fallback' if not heroimage else ''}">{heroimage}<div class="wrap"><div class="hero-copy"><div class="eyebrow">Diario di sviluppo · RollaRadio</div><h1>Nina e la<br><em>Porta Alchemica</em></h1><p>Un’avventura grafica tra i misteri di Roma, enigmi e scorci di una città che cambia con il tempo.</p><div class="bottomline"><a class="button light" href="#devlog">Esplora il diario <span aria-hidden="true">↓</span></a><span class="subtle">Punta e clicca · 2D illustrato</span></div></div></div></section><div class="statusline"><div class="wrap"><span><span class="dot"></span>In sviluppo · Nessuna release pubblica</span><span>Web · Android · Windows (obiettivi di piattaforma)</span></div></div><section id="devlog" class="section wrap"><div class="heading"><div><div class="eyebrow">Dietro il fondale</div><h2>Il diario di Nina</h2></div><p>Le scelte di direzione artistica, i dubbi e le piccole scoperte che accompagnano la nascita del gioco.</p></div><div class="cardgrid">{''.join(card(m) for m in reversed(metadata))}</div></section><section id="galleria" class="section gallery"><div class="wrap"><div class="heading"><div><div class="eyebrow">Tavole illustrate</div><h2>Roma, una luce alla volta.</h2></div><p>Atmosfere, dettagli e studi della città. Le immagini mostrano le tavole artistiche, non catture di gioco.</p></div><div class="gallerygrid">{gallery}</div></div></section><section id="roadmap" class="section wrap"><div class="heading"><div><div class="eyebrow">Il viaggio continua</div><h2>Roadmap</h2></div><p>Un percorso di sviluppo, non un calendario di pubblicazione.</p></div><div class="steps"><article><small>01 · In lavorazione</small><h3>Roma da esplorare</h3><p>Rendere i luoghi, il ritmo degli spostamenti e la luce sempre più coerenti.</p></article><article><small>02 · In verifica</small><h3>Enigmi e interazioni</h3><p>Ridurre gli attriti, curare gli indizi e dare spazio alle missioni facoltative.</p></article><article><small>03 · Prossima fase</small><h3>Preparare il lancio</h3><p>Rifinire l’esperienza e collaudare le versioni prima della distribuzione.</p></article></div></section></main>'''
+homepage=f'''<main id="contenuto"><section class="hero {'fallback' if not heroimage else ''}">{heroimage}<div class="wrap"><div class="hero-copy"><div class="eyebrow">Diario di sviluppo · RollaRadio</div><h1>Nina e la<br><em>Porta Alchemica</em></h1><p>Un’avventura grafica tra i misteri di Roma, enigmi e scorci di una città che cambia con il tempo.</p><div class="bottomline"><a class="button light" href="#devlog">Esplora il diario <span aria-hidden="true">↓</span></a><span class="subtle">Punta e clicca · 2D illustrato</span></div></div></div></section><div class="statusline"><div class="wrap"><span><span class="dot"></span>In sviluppo · Nessuna release pubblica</span><span>Web · Android · Windows (obiettivi di piattaforma)</span></div></div><section id="devlog" class="section wrap"><div class="heading"><div><div class="eyebrow">Dietro il fondale</div><h2>Il diario di Nina</h2></div><p>Le scelte di direzione artistica, i dubbi e le piccole scoperte che accompagnano la nascita del gioco.</p></div><div class="cardgrid">{''.join(card(m) for m in reversed(metadata))}</div></section><section id="galleria" class="section gallery"><div class="wrap"><div class="heading"><div><div class="eyebrow">Tavole illustrate</div><h2>Roma, una luce alla volta.</h2></div><p>Atmosfere, dettagli, tavole e ritagli del gioco in lavorazione. Le didascalie distinguono le illustrazioni dalle catture di gioco.</p></div><div class="gallerygrid">{gallery}</div></div></section><section id="roadmap" class="section wrap"><div class="heading"><div><div class="eyebrow">Il viaggio continua</div><h2>Roadmap</h2></div><p>Un percorso di sviluppo, non un calendario di pubblicazione.</p></div><div class="steps"><article><small>01 · In lavorazione</small><h3>Roma da esplorare</h3><p>Rendere i luoghi, il ritmo degli spostamenti e la luce sempre più coerenti.</p></article><article><small>02 · In verifica</small><h3>Enigmi e interazioni</h3><p>Ridurre gli attriti, curare gli indizi e dare spazio a esplorazione e scoperta.</p></article><article><small>03 · Prossima fase</small><h3>Preparare il lancio</h3><p>Rifinire l’esperienza e collaudare le versioni prima della distribuzione.</p></article></div></section></main>'''
 (OUT/'index.html').write_text(doc('Nina e la Porta Alchemica · Devlog','Il diario di sviluppo di Nina, un’avventura grafica a Roma.',homepage),encoding='utf-8')
 REFERENCE_URLS={
  'https://www.atac.roma.it/media/news-e-iniziative/2025/01/16/atac-ottaviano-presentata-la-nuova-stazione-completamente-rinnovata',
