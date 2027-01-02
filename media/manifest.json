@@ -207,6 +207,14 @@
     {
       "file": "v6-nina-abito-metro.webp",
       "description": "Ritaglio del collaudo Metro effettivo con guardaroba sperimentale, senza trama."
+    },
+    {
+      "file": "v6-castello-studio-precedente.jpg",
+      "description": "Prima tavola di studio della veduta di Castel Sant’Angelo."
+    },
+    {
+      "file": "v6-castello-studio-rivisto.webp",
+      "description": "Tavola rivista, con ponte, terrazza e riva ripensati con riferimenti storici."
     }
   ]
 }

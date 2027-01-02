@@ -8,6 +8,8 @@ REFERENCE_URLS={
  'https://www.comune.roma.it/web/it/notizia/via-ottaviano-restituita-ai-cittadini.page',
  'https://www.comune.roma.it/web/it/notizia/ecco-la-nuova-piazza-pia-dicembre-2024.page',
  'https://turismoroma.it/it/luoghi/il-passetto-di-borgo',
+ 'https://www.metmuseum.org/art/collection/search/410335',
+ 'https://www.metmuseum.org/art/collection/search/341738',
 }
 root=(Path(__file__).resolve().parents[1]/'docs').resolve()
 class Parser(HTMLParser):
