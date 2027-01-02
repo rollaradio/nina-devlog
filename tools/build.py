@@ -24,7 +24,8 @@ metadata=[
     dict(slug='gli-strumenti-di-nina-senza-rumore',path='11-gli-strumenti-di-nina.md',number='11',title='Gli strumenti di Nina, senza rumore',date='2 gennaio 2027',category='Interfaccia e accessibilità',summary='Dialoghi nella scena, cartina ingrandibile e nuovi salvataggi: la città resta al centro dell’esperienza.'),
     dict(slug='un-gesto-non-una-posa',path='12-un-gesto-non-una-posa.md',number='12',title='Un gesto, non una posa',date='2 gennaio 2027',category='Animazione',summary='Dal riferimento di Nina al gesto degli occhiali nella scena: un piccolo movimento fluido, da interrompere quando si vuole.'),
     dict(slug='due-direzioni-un-passo-credibile',path='13-due-direzioni.md',number='13',title='Due direzioni, un passo credibile',date='2 gennaio 2027',category='Animazione',summary='Due sequenze indipendenti, piedi sul terreno e il movimento che segue la distanza percorsa.'),
-    dict(slug='una-citta-da-esplorare',path='14-citta-da-esplorare.md',number='14',title='Una città da esplorare, non una lista di tappe',date='2 gennaio 2027',category='Esplorazione e regia',summary='Passeggiate libere, percorsi collegati, metropolitana e raccordi con la stessa Nina animata.')
+    dict(slug='una-citta-da-esplorare',path='14-citta-da-esplorare.md',number='14',title='Una città da esplorare, non una lista di tappe',date='2 gennaio 2027',category='Esplorazione e regia',summary='Passeggiate libere, percorsi collegati, metropolitana e raccordi con la stessa Nina animata.'),
+    dict(slug='dietro-la-pietra-il-movimento',path='15-dietro-la-pietra.md',number='15',title='Dietro la pietra, il movimento',date='2 gennaio 2027',category='Animazione e regia',summary='Gradini, parapetti e pilastri nelle incisioni: appoggi credibili, posa di spalle e passaggi nascosti dal disegno.')
 ]
 def e(s): return html.escape(s,quote=True)
 def header(p=''):
@@ -65,7 +66,8 @@ captions={
  'v6-nina-gesto-in-scena.webp':'Tre ritagli della stessa sequenza nel gioco in lavorazione: inizio, gesto degli occhiali e ritorno alla posa. La prova animata non contiene audio.',
  'v6-nina-camminate-in-scena.webp':'Due ritagli reali di gameplay in lavorazione, senza testo narrativo. Le prove animate non contengono audio.',
  'v6-navona-esplorazione.webp':'Una prova reale a Piazza Navona, con le sole uscite laterali e i comandi facoltativi.',
- 'v6-androne-renderer.webp':'Nina attraversa il pianerottolo con la camminata e il renderer del gioco.'
+ 'v6-androne-renderer.webp':'Nina attraversa il pianerottolo con la camminata e il renderer del gioco.',
+ 'v6-carceri-movimento.webp':'Ritagli reali: Nina sulle scale e dietro la pietra, senza trama o interfaccia.'
 }
 def visual(key,p=''):
     if key=='01-colosseo-tramonto.jpg':
@@ -132,7 +134,7 @@ def visual(key,p=''):
     elif key=='v6-nina-camminate-in-scena.webp':
         pic=image(key,captions[key],p)
         inner=pic+''.join(f'<a class="button motion-open" href="{p}media/v6-nina-camminata-{side}.webp">Camminata verso {label} (senza audio)</a>' for side,label in [('right','destra'),('left','sinistra')] if f'v6-nina-camminata-{side}.webp' in available) if pic else ''
-    elif key in ('v6-dock-salvataggi.webp','v6-cartina-ingrandita.webp','v6-navona-esplorazione.webp','v6-androne-renderer.webp'):
+    elif key in ('v6-dock-salvataggi.webp','v6-cartina-ingrandita.webp','v6-navona-esplorazione.webp','v6-androne-renderer.webp','v6-carceri-movimento.webp'):
         pic=image(key,captions[key],p)
         inner=f'<a href="{p}media/{e(key)}">{pic}</a>' if pic else ''
     else: raise ValueError(f'Unsupported image {key}')
@@ -141,7 +143,9 @@ def illustration():
     return '<div class="chapter-illustration" aria-hidden="true"><div>Appunti dal<br>taccuino<small>RollaRadio · Devlog</small></div></div>'
 def card(m):
     # Reuse the featured landscape only when it is available.
-    if m['number']=='14':
+    if m['number']=='15':
+        art=image('v6-carceri-movimento.webp','Prove delle animazioni su scale e parapetti delle incisioni','', 'cover') or illustration()
+    elif m['number']=='14':
         art=image('v6-navona-esplorazione.webp','Nina a Piazza Navona durante esplorazione libera','', 'cover') or illustration()
     elif m['number']=='13':
         art=image('v6-nina-camminate-in-scena.webp','Nina cammina in due direzioni in due scene illustrate','', 'cover') or illustration()
