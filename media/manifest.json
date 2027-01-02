@@ -171,6 +171,14 @@
     {
       "file": "v6-nina-camminata-left.webp",
       "description": "Anteprima muta della camminata verso sinistra, mostrata su richiesta"
+    },
+    {
+      "file": "v6-navona-esplorazione.webp",
+      "description": "Piazza Navona durante esplorazione libera su schermo touch emulato, senza dettagli narrativi"
+    },
+    {
+      "file": "v6-androne-renderer.webp",
+      "description": "Passaggio nell androne ripreso dal renderer condiviso, senza dettagli narrativi"
     }
   ]
 }
