@@ -27,7 +27,8 @@ metadata=[
     dict(slug='una-citta-da-esplorare',path='14-citta-da-esplorare.md',number='14',title='Una città da esplorare, non una lista di tappe',date='2 gennaio 2027',category='Esplorazione e regia',summary='Passeggiate libere, percorsi collegati, metropolitana e raccordi con la stessa Nina animata.'),
     dict(slug='dietro-la-pietra-il-movimento',path='15-dietro-la-pietra.md',number='15',title='Dietro la pietra, il movimento',date='2 gennaio 2027',category='Animazione e regia',summary='Gradini, parapetti e pilastri nelle incisioni: appoggi credibili, posa di spalle e passaggi nascosti dal disegno.'),
     dict(slug='roma-si-ascolta',path='16-roma-si-ascolta.md',number='16',title='Roma si ascolta',date='2 gennaio 2027',category='Sound design e accessibilità',summary='Ambienti sonori che seguono il luogo, acqua e transizioni della metro; il giocatore sceglie i livelli audio.'),
-    dict(slug='entrare-in-un-luogo',path='17-entrare-in-un-luogo.md',number='17',title='Entrare in un luogo, non apparirci',date='2 gennaio 2027',category='Regia e direzione artistica',summary='Arrivi brevi e camminati; le piazze e i monumenti ritrovano la loro composizione intera, dai piedi alla cupola.')
+    dict(slug='entrare-in-un-luogo',path='17-entrare-in-un-luogo.md',number='17',title='Entrare in un luogo, non apparirci',date='2 gennaio 2027',category='Regia e direzione artistica',summary='Arrivi brevi e camminati; le piazze e i monumenti ritrovano la loro composizione intera, dai piedi alla cupola.'),
+    dict(slug='un-abito-diverso',path='18-un-abito-diverso.md',number='18',title='Un abito diverso, la stessa Nina',date='2 gennaio 2027',category='Direzione artistica e animazione',summary='Quattro direzioni indipendenti e un solo personaggio: gli studi del guardaroba entrano nei primi collaudi.')
 ]
 def e(s): return html.escape(s,quote=True)
 def header(p=''):
@@ -73,7 +74,9 @@ captions={
  'v6-audio-roma.webp':'Ritaglio reale della Roma illustrata, senza testo narrativo.',
  'v6-audio-mixer.webp':'Mixer effettivo della build in lavorazione, con livelli indipendenti.',
  'v6-arrivo-navona.webp':'Arrivo reale a Piazza Navona, tavola intera e piano di calpestio visibile.',
- 'v6-arrivo-pantheon.webp':'Arrivo reale al Pantheon, cupola e pavimento nella stessa inquadratura.'
+ 'v6-arrivo-pantheon.webp':'Arrivo reale al Pantheon, cupola e pavimento nella stessa inquadratura.',
+ 'v6-nina-abito-studio.webp':'Studi del nuovo abito contemporaneo, quattro pose ferme e quattro pose di cammino: non gameplay.',
+ 'v6-nina-abito-metro.webp':'Ritaglio dal banco di collaudo Metro con abito di prova, senza elementi narrativi.'
 }
 def visual(key,p=''):
     if key=='01-colosseo-tramonto.jpg':
@@ -140,7 +143,7 @@ def visual(key,p=''):
     elif key=='v6-nina-camminate-in-scena.webp':
         pic=image(key,captions[key],p)
         inner=pic+''.join(f'<a class="button motion-open" href="{p}media/v6-nina-camminata-{side}.webp">Camminata verso {label} (senza audio)</a>' for side,label in [('right','destra'),('left','sinistra')] if f'v6-nina-camminata-{side}.webp' in available) if pic else ''
-    elif key in ('v6-dock-salvataggi.webp','v6-cartina-ingrandita.webp','v6-navona-esplorazione.webp','v6-androne-renderer.webp','v6-carceri-movimento.webp','v6-audio-roma.webp','v6-audio-mixer.webp','v6-arrivo-navona.webp','v6-arrivo-pantheon.webp'):
+    elif key in ('v6-dock-salvataggi.webp','v6-cartina-ingrandita.webp','v6-navona-esplorazione.webp','v6-androne-renderer.webp','v6-carceri-movimento.webp','v6-audio-roma.webp','v6-audio-mixer.webp','v6-arrivo-navona.webp','v6-arrivo-pantheon.webp','v6-nina-abito-studio.webp','v6-nina-abito-metro.webp'):
         pic=image(key,captions[key],p)
         inner=f'<a href="{p}media/{e(key)}">{pic}</a>' if pic else ''
     else: raise ValueError(f'Unsupported image {key}')
@@ -149,7 +152,9 @@ def illustration():
     return '<div class="chapter-illustration" aria-hidden="true"><div>Appunti dal<br>taccuino<small>RollaRadio · Devlog</small></div></div>'
 def card(m):
     # Reuse the featured landscape only when it is available.
-    if m['number']=='17':
+    if m['number']=='18':
+        art=image('v6-nina-abito-metro.webp','Nina in metropolitana, collaudo del guardaroba','', 'cover') or illustration()
+    elif m['number']=='17':
         art=image('v6-arrivo-navona.webp','Arrivo a Piazza Navona a tavola intera','', 'cover') or illustration()
     elif m['number']=='16':
         art=image('v6-audio-roma.webp','Nina in un giardino romano della versione in lavorazione','', 'cover') or illustration()

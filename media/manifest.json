@@ -199,6 +199,14 @@
     {
       "file": "v6-arrivo-pantheon.webp",
       "description": "Cattura di gioco: ingresso al Pantheon con cupola e pavimento nella stessa inquadratura."
+    },
+    {
+      "file": "v6-nina-abito-studio.webp",
+      "description": "Studio di quattro direzioni del costume contemporaneo, ferme e in cammino; non gameplay."
+    },
+    {
+      "file": "v6-nina-abito-metro.webp",
+      "description": "Ritaglio del collaudo Metro effettivo con guardaroba sperimentale, senza trama."
     }
   ]
 }
