@@ -191,6 +191,14 @@
     {
       "file": "v6-audio-mixer.webp",
       "description": "Cattura reale delle regolazioni audio separate nel menu della 0.10.0 in sviluppo"
+    },
+    {
+      "file": "v6-arrivo-navona.webp",
+      "description": "Cattura di gioco: ingresso a Piazza Navona a tavola intera, con personaggio e pavimento visibili."
+    },
+    {
+      "file": "v6-arrivo-pantheon.webp",
+      "description": "Cattura di gioco: ingresso al Pantheon con cupola e pavimento nella stessa inquadratura."
     }
   ]
 }
