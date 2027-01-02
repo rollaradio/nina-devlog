@@ -143,6 +143,14 @@
     {
       "file": "acquaforte-tratto-dopo.webp",
       "description": "Lo stesso dettaglio illustrato dal master nativo a doppia risoluzione su desktop"
+    },
+    {
+      "file": "v6-dock-salvataggi.webp",
+      "description": "Ritaglio del menu con i tre slot manuali, cattura di lavoro senza elementi narrativi"
+    },
+    {
+      "file": "v6-cartina-ingrandita.webp",
+      "description": "Cartina A/B ingrandita in una prova di interfaccia su viewport mobile emulato"
     }
   ]
 }
