@@ -183,6 +183,14 @@
     {
       "file": "v6-carceri-movimento.webp",
       "description": "Due ritagli di gameplay in lavorazione sulle scale e dietro un parapetto, senza trama o interfaccia dell enigma"
+    },
+    {
+      "file": "v6-audio-roma.webp",
+      "description": "Ritaglio reale di Nina nel giardino della Porta, senza elementi narrativi"
+    },
+    {
+      "file": "v6-audio-mixer.webp",
+      "description": "Cattura reale delle regolazioni audio separate nel menu della 0.10.0 in sviluppo"
     }
   ]
 }
